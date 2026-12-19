@@ -1,5 +1,7 @@
 # mspdocs-ssl-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-qordjr2037-ctrl-mspdocs-ssl-mcp-6a1e46a8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-qordjr2037-ctrl-mspdocs-ssl-mcp-6a1e46a8)
+
 [![Glama MCP Server](https://glama.ai/mcp/servers/@qordjr2037-ctrl/mspdocs-ssl-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@qordjr2037-ctrl/mspdocs-ssl-mcp)
 
 Zero-dependency **MCP server (stdio)** and **CLI (`npx`)** for Managed Service Providers (MSPs) and IT ops teams to:
