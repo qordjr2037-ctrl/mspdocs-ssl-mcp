@@ -75,7 +75,7 @@
         <strong style="font-size:1.05rem">Get 1 Free Full MSP SSL &amp; Client Runbook Report Instantly</strong><br>
         <span style="color:var(--muted);font-size:.86rem">Uses your inventory &amp; tickets below (or sample data) to auto-generate an executive MSP runbook HTML report in ~5s, or unlock unlimited monitoring ($250/mo).</span>
       </div>
-      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source=gh-mspdocs-ssl-mcp&amp;utm_medium=top_express" onsubmit="var a=document.getElementById('assets'),t=document.getElementById('tickets');if(a)this.assets.value=a.value;if(t)this.tickets.value=t.value;try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source='+encodeURIComponent(us)+'&utm_medium=top_express';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta');" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source=gh-mspdocs-ssl-mcp&amp;utm_medium=top_express" onsubmit="var a=document.getElementById('assets'),t=document.getElementById('tickets');if(a)this.assets.value=(window.formatN118Assets?window.formatN118Assets(a.value):a.value);if(t)this.tickets.value=t.value;try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source='+encodeURIComponent(us)+'&utm_medium=top_express';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta');" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <input type="hidden" name="lang" value="en">
         <input type="hidden" name="consent" value="on">
         <div class="hp"><input type="hidden" name="website" value=""></div>
@@ -119,8 +119,8 @@ Summit Med | ehr.summitmed.org | 2 | yes | unassigned</textarea>
     </div>
 
     <div class="va-res-top-cta" id="res-top-cta" style="margin:14px 0 8px;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,#064e3b,#0f2922);border:1px solid #16a34a;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
-      <div style="flex:1;min-width:220px"><strong style="color:#ecfdf5;font-size:.96rem">Instant Full MSP SSL &amp; Runbook HTML Report — No Email Required</strong><div style="color:#a7f3d0;font-size:.82rem">1-Tap free delivery in &lt;60s using your audit table below, or unlock Pro ($250/mo).</div></div>
-      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source=gh-mspdocs-ssl-mcp&amp;utm_medium=result_top_1tap" onsubmit="var a=document.getElementById('assets'),t=document.getElementById('tickets');if(a)this.assets.value=a.value;if(t)this.tickets.value=t.value;try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source='+encodeURIComponent(us)+'&utm_medium=result_top_1tap';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <div style="flex:1;min-width:220px"><strong style="color:#ecfdf5;font-size:.96rem">Instant Full MSP SSL &amp; Runbook HTML Report — No Email Required</strong><div style="color:#a7f3d0;font-size:.82rem">1-Tap free delivery in &lt;60s using your audit table below, or unlock Pro ($250/mo · Polar checkout · 14-day refund · cancel anytime).</div></div>
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source=gh-mspdocs-ssl-mcp&amp;utm_medium=result_top_1tap" onsubmit="var a=document.getElementById('assets'),t=document.getElementById('tickets');if(a)this.assets.value=(window.formatN118Assets?window.formatN118Assets(a.value):a.value);if(t)this.tickets.value=t.value;try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source='+encodeURIComponent(us)+'&utm_medium=result_top_1tap';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <input type="hidden" name="lang" value="en">
         <input type="hidden" name="consent" value="on">
         <div class="hp"><input type="hidden" name="website" value=""></div>
@@ -213,8 +213,24 @@ function runAudit(silent) {
   document.getElementById('tbody').innerHTML = rows.join('');
   syncForm();
 }
+function formatN118Assets(raw) {
+  var txt = (raw || '').trim();
+  if (!txt) return '';
+  return txt.split(/\r?\n+/).filter(Boolean).map(function(line) {
+    if (/\[(CRITICAL|HIGH)\b/i.test(line)) return line;
+    var parts = line.split('|').map(function(s){ return s.trim(); });
+    if (parts.length >= 3) {
+      var days = parseInt(parts[2], 10);
+      var autoR = parts[3] ? /^y/i.test(parts[3]) : false;
+      if (!isNaN(days) && days <= 7) return line + ' [CRITICAL expiring in ' + days + 'd - urgent SSL renewal]';
+      if ((!isNaN(days) && days <= 30) || !autoR) return line + ' [HIGH renewal warning - manual/expiring SSL]';
+    }
+    return line;
+  }).join('\n');
+}
+window.formatN118Assets = formatN118Assets;
 function syncForm() {
-  document.getElementById('f_assets').value = document.getElementById('assets').value;
+  document.getElementById('f_assets').value = formatN118Assets(document.getElementById('assets').value);
   document.getElementById('f_tickets').value = document.getElementById('tickets').value;
 }
 function shareLink() {
