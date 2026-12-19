@@ -1,0 +1,47 @@
+{
+  "name": "mspdocs-ssl-mcp",
+  "version": "1.0.0",
+  "description": "Live SSL/TLS certificate expiry checker, CAA/DNS audit, and MSP IT documentation runbook generator. MCP server (stdio) and CLI (npx) with zero dependencies.",
+  "mcpName": "io.github.qordjr2037-ctrl/mspdocs-ssl-mcp",
+  "main": "index.js",
+  "bin": {
+    "mspdocs-ssl-mcp": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "index.js",
+    "mcp.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "modelcontextprotocol",
+    "ssl",
+    "tls",
+    "ssl-expiry",
+    "certificate",
+    "x509",
+    "it-documentation",
+    "msp",
+    "runbook",
+    "odoo",
+    "monitoring",
+    "caa",
+    "devops"
+  ],
+  "homepage": "https://qordjr2037-ctrl.github.io/industry-ops-desk/?src=npm-mspdocs-ssl-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qordjr2037-ctrl/mspdocs-ssl-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qordjr2037-ctrl/mspdocs-ssl-mcp/issues"
+  },
+  "author": "DeskWorks",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
