@@ -1,9 +1,15 @@
 # mspdocs-ssl-mcp
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/@qordjr2037-ctrl/mspdocs-ssl-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@qordjr2037-ctrl/mspdocs-ssl-mcp)
+
 Zero-dependency **MCP server (stdio)** and **CLI (`npx`)** for Managed Service Providers (MSPs) and IT ops teams to:
 - Check live **SSL/TLS certificate expiry**, issuer, SANs, and chain trust across client domains
 - Audit **DNS CAA, NS, and MX records** before certificate renewal
 - Generate ready-to-paste **Markdown IT documentation & renewal runbooks**
+
+## One-Click Install (Claude Desktop `.mcpb`)
+
+Download [mspdocs-ssl-mcp-1.0.1.mcpb](https://github.com/qordjr2037-ctrl/mspdocs-ssl-mcp/releases/download/v1.0.1/mspdocs-ssl-mcp-1.0.1.mcpb) and double-click to install in Claude Desktop.
 
 ## Quick Start (MCP Server)
 
