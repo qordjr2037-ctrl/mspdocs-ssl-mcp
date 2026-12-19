@@ -131,6 +131,7 @@ Summit Med | ehr.summitmed.org | 2 | yes | unassigned</textarea>
     <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn btn-primary" onclick="runAudit()">Re-Run MSP SSL &amp; Runbook Audit</button>
       <button class="btn btn-ghost" onclick="shareLink()">Copy Shareable #r= Link</button>
+      <button class="btn btn-ghost" onclick="copyMdBadge()">Copy Markdown Summary (+ #r= Badge)</button>
       <span id="shareMsg" style="color:var(--ok);font-size:.86rem;align-self:center"></span>
     </div>
 
@@ -148,7 +149,8 @@ const PAGE_KEY = 'gh:/mspdocs-ssl-mcp/';
 const t0 = Date.now();
 let acts = 0;
 function beacon(ev) {
-  const payload = JSON.stringify({p: PAGE_KEY, e: ev, d: Date.now() - t0, a: acts, r: document.referrer || ''});
+  const ref = (location.search || (location.hash.startsWith('#r=') ? '#r=viral' : '') || document.referrer || '').slice(0, 200);
+  const payload = JSON.stringify({p: PAGE_KEY, e: ev, d: Date.now() - t0, a: acts, r: ref});
   try {
     if (navigator.sendBeacon) { navigator.sendBeacon(BEACON_URL, payload); }
     else { fetch(BEACON_URL, {method:'POST', mode:'no-cors', body: payload}); }
@@ -190,10 +192,22 @@ function syncForm() {
 function shareLink() {
   acts++; beacon('share');
   const data = btoa(unescape(encodeURIComponent(JSON.stringify({a: document.getElementById('assets').value, t: document.getElementById('tickets').value}))));
-  const url = location.origin + location.pathname + '#r=' + data;
+  const url = location.origin + location.pathname + '?utm_source=viral-share#r=' + data;
   history.replaceState(null, '', '#r=' + data);
   navigator.clipboard && navigator.clipboard.writeText(url).catch(()=>{});
-  document.getElementById('shareMsg').textContent = 'Copied shareable link!';
+  document.getElementById('shareMsg').textContent = 'Copied shareable #r= link!';
+  return url;
+}
+function copyMdBadge() {
+  const url = shareLink();
+  beacon('share_md');
+  const tot = document.getElementById('kTotal').textContent;
+  const crit = document.getElementById('kCrit').textContent;
+  const warn = document.getElementById('kWarn').textContent;
+  const un = document.getElementById('kUnowned').textContent;
+  const md = `**MSP SSL/TLS & Runbook Audit**: ${tot} hosts · ${crit} critical (<=7d) · ${warn} warning (<=30d) · ${un} unassigned owner\n[Open interactive #r= audit snapshot](${url}) · *Audited in 5s with free [MSP SSL Auditor](https://qordjr2037-ctrl.github.io/mspdocs-ssl-mcp/?utm_source=md-badge)*`;
+  navigator.clipboard && navigator.clipboard.writeText(md).catch(()=>{});
+  document.getElementById('shareMsg').textContent = 'Copied Markdown summary + #r= badge for Slack/PSA!';
 }
 (function init() {
   if (location.hash.startsWith('#r=')) {
@@ -216,7 +230,8 @@ function shareLink() {
   var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
   function sendB(ev){
     try {
-      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: (document.referrer || "").slice(0, 200)});
+      var ref = (location.search || (location.hash.indexOf("#r=") === 0 ? "#r=viral" : "") || document.referrer || "").slice(0, 200);
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: ref});
       if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
       else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
     } catch(_) {}
