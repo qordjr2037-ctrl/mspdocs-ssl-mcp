@@ -1,5 +1,8 @@
 # mspdocs-ssl-mcp
 
+> **Free 5-Second Online MSP SSL/TLS Expiry & DNS CAA Checker (No Signup):** [Try Free in Browser ->](https://qordjr2037-ctrl.github.io/mspdocs-ssl-mcp/?utm_source=gh-readme) | Lightweight **IT Glue / Hudu alternative** for MSP client runbooks & QBRs: [Generate 1 Free Client Runbook ($250/mo Pro) ->](https://4eok.185.8.106.224.sslip.io/h/N118?utm_source=gh-readme)
+
+
 [![Glama MCP Server](https://glama.ai/mcp/servers/@qordjr2037-ctrl/mspdocs-ssl-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@qordjr2037-ctrl/mspdocs-ssl-mcp)
 
 Zero-dependency **MCP server (stdio)** and **CLI (`npx`)** for Managed Service Providers (MSPs) and IT ops teams to:
