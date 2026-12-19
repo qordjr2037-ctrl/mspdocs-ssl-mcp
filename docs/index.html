@@ -71,7 +71,7 @@
         <input type="hidden" name="client" value="Multi-Client MSP Portfolio">
         <input type="hidden" name="assets" value="Acme Dental | portal.acmedental.com | 5 | no | unassigned&#10;Summit Med | ehr.summitmed.org | 2 | yes | unassigned">
         <input type="hidden" name="tickets" value="#4821 Acme Dental: VPN cert warning on macOS clients&#10;#4830 Summit Med: EHR TLS handshake timeout after firewall patch">
-        <button class="btn" type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16">&#9889; Get 1 Free Report (5s)</button>
+        <button class="btn" type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16">&#9889; Export Full HTML Runbook (1 Free · 5s)</button>
         <button class="btn btn-primary" type="submit">Pay &amp; Start · $250/mo</button>
       </form>
     </div>
@@ -83,34 +83,6 @@
       <div class="kbox"><div class="kval" id="kCrit" style="color:var(--bad)">0</div><div class="klab">Critical (&le;7d)</div></div>
       <div class="kbox"><div class="kval" id="kWarn" style="color:var(--warn)">0</div><div class="klab">Warning (&le;30d)</div></div>
       <div class="kbox"><div class="kval" id="kUnowned" style="color:var(--acc)">0</div><div class="klab">No Runbook Owner</div></div>
-    </div>
-
-    <div id="order-box" style="background:linear-gradient(135deg,#0f2922,#11203d);border:1px solid #22c55e;border-radius:10px;padding:14px;margin:12px 0 16px">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
-        <strong style="font-size:1.05rem">1-Click Full MSP Runbook &amp; SSL Renewal SOP — Ready in ~5 Seconds</strong>
-        <span style="background:#064e3b;color:#a7f3d0;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:700">~5s Auto-Delivery · Zero Login</span>
-      </div>
-      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order" onsubmit="syncForm();beacon('cta');">
-        <input type="hidden" name="lang" value="en">
-        <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-        <input type="hidden" name="assets" id="f_assets">
-        <input type="hidden" name="tickets" id="f_tickets">
-        <div class="grid">
-          <div>
-            <label for="f_client" style="margin-top:4px">Primary Client / MSP Name *</label>
-            <input id="f_client" type="text" name="client" value="Multi-Client MSP Portfolio" maxlength="600" required>
-          </div>
-          <div>
-            <label for="f_email" style="margin-top:4px">Work Email (optional — report opens immediately in browser)</label>
-            <input id="f_email" type="email" name="email" placeholder="ops@yourmsp.com" maxlength="600">
-          </div>
-        </div>
-        <label class="consent"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the Terms, Refund Policy and Privacy Policy (AI-generated MSP runbook; 1 free report auto-delivers in ~5s).</span></label>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-free" type="submit" name="plan" value="free">Get Free Full Report (~5s Auto-Delivery) &rarr;</button>
-          <button class="btn btn-primary" type="submit">Pay &amp; Start Pro · US$ 250 / mo</button>
-        </div>
-      </form>
     </div>
 
     <div class="grid">
@@ -139,6 +111,34 @@ Summit Med | ehr.summitmed.org | 2 | yes | unassigned</textarea>
       <thead><tr><th>Client</th><th>Hostname</th><th>Risk</th><th>Days Left</th><th>Action</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
+
+    <div id="order-box" style="background:linear-gradient(135deg,#0f2922,#11203d);border:1px solid #22c55e;border-radius:10px;padding:14px;margin:18px 0 4px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+        <strong style="font-size:1.05rem">1-Click Full MSP Runbook &amp; SSL Renewal SOP — Ready in ~5 Seconds</strong>
+        <span style="background:#064e3b;color:#a7f3d0;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:700">~5s Auto-Delivery · Zero Login</span>
+      </div>
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order" onsubmit="syncForm();try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source='+encodeURIComponent(us)+'&utm_medium=order_box';}catch(_){}beacon('cta');">
+        <input type="hidden" name="lang" value="en">
+        <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="assets" id="f_assets">
+        <input type="hidden" name="tickets" id="f_tickets">
+        <div class="grid">
+          <div>
+            <label for="f_client" style="margin-top:4px">Primary Client / MSP Name *</label>
+            <input id="f_client" type="text" name="client" value="Multi-Client MSP Portfolio" maxlength="600" required>
+          </div>
+          <div>
+            <label for="f_email" style="margin-top:4px">Work Email (optional — report opens immediately in browser)</label>
+            <input id="f_email" type="email" name="email" placeholder="ops@yourmsp.com" maxlength="600">
+          </div>
+        </div>
+        <label class="consent"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the Terms, Refund Policy and Privacy Policy (AI-generated MSP runbook; 1 free report auto-delivers in ~5s).</span></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-free" type="submit" name="plan" value="free">&#9889; Get Free Full Report (~5s Auto-Delivery) &rarr;</button>
+          <button class="btn btn-primary" type="submit">Pay &amp; Start Pro · US$ 250 / mo</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <p style="color:var(--muted);font-size:.82rem">Open-source MCP server: <a style="color:var(--acc)" href="https://github.com/qordjr2037-ctrl/mspdocs-ssl-mcp">qordjr2037-ctrl/mspdocs-ssl-mcp</a> · Listed on Official MCP Registry &amp; Glama.</p>
