@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free MSP SSL/TLS Certificate Expiry &amp; Runbook Risk Auditor</title>
+<meta name="description" content="Free browser-based MSP SSL/TLS expiry, client asset risk, and ticket triage auditor. Shareable #r= reports and 1-click automated MSP runbooks.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/mspdocs-ssl-mcp/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MSP SSL/TLS Certificate Expiry & Runbook Risk Auditor",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://qordjr2037-ctrl.github.io/mspdocs-ssl-mcp/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root{--bg:#0b1020;--card:#121a30;--ink:#e8eefc;--muted:#9fb0d6;--acc:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--bd:#233154}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:980px;margin:0 auto;padding:24px 16px 56px}
+  h1{margin:0 0 6px;font-size:1.7rem}
+  p.sub{margin:0 0 18px;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:16px}
+  .cta-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#132347,#183158);border:1px solid #2b4d85}
+  .btn{display:inline-block;padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
+  .btn-primary{background:var(--acc);color:#061322}
+  .btn-free{background:#22c55e;color:#052e16}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--bd)}
+  textarea,input[type=text],input[type=email]{width:100%;background:#0a1124;color:var(--ink);border:1px solid var(--bd);border-radius:8px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
+  label{display:block;font-size:.86rem;color:var(--muted);margin:10px 0 4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+  @media(max-width:640px){.kpi{grid-template-columns:repeat(2,1fr)}}
+  .kbox{background:#0b1328;border:1px solid var(--bd);border-radius:8px;padding:10px;text-align:center}
+  .kval{font-size:1.35rem;font-weight:800}
+  .klab{font-size:.78rem;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
+  th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:left}
+  .tag{padding:2px 8px;border-radius:99px;font-size:.75rem;font-weight:700}
+  .CRIT{background:#7f1d1d;color:#fecaca}.WARN{background:#78350f;color:#fde68a}.OK{background:#064e3b;color:#a7f3d0}
+  .hp{position:absolute;left:-9999px;opacity:0}
+  .consent{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.82rem;color:var(--muted)}
+  .consent input{width:auto;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MSP SSL/TLS Expiry &amp; Client Runbook Risk Auditor</h1>
+  <p class="sub">Instant client-side audit for MSP multi-tenant SSL/TLS renewals, expiring domains, and undocumented assets. Zero login, shareable <code>#r=</code> client report.</p>
+
+  <div class="card cta-bar" id="top-express-n118" style="display:block">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div style="flex:1;min-width:260px">
+        <span class="tag OK" style="margin-bottom:4px;display:inline-block">5-SECOND AUTO-DELIVERY · NO CARD REQUIRED</span><br>
+        <strong style="font-size:1.05rem">Get 1 Free Full MSP SSL &amp; Client Runbook Report Instantly</strong><br>
+        <span style="color:var(--muted);font-size:.86rem">Uses your inventory &amp; tickets below (or sample data) to auto-generate an executive MSP runbook HTML report in ~5s, or unlock unlimited monitoring ($250/mo).</span>
+      </div>
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source=gh-mspdocs-ssl-mcp&amp;utm_medium=top_express" onsubmit="var a=document.getElementById('assets'),t=document.getElementById('tickets');if(a)this.assets.value=a.value;if(t)this.tickets.value=t.value;window.__vaBeacon&&window.__vaBeacon('cta');" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <input type="hidden" name="lang" value="en">
+        <input type="hidden" name="consent" value="on">
+        <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="client" value="Multi-Client MSP Portfolio">
+        <input type="hidden" name="assets" value="Acme Dental | portal.acmedental.com | 5 | no | unassigned&#10;Summit Med | ehr.summitmed.org | 2 | yes | unassigned">
+        <input type="hidden" name="tickets" value="#4821 Acme Dental: VPN cert warning on macOS clients&#10;#4830 Summit Med: EHR TLS handshake timeout after firewall patch">
+        <button class="btn" type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16">&#9889; Get 1 Free Report (5s)</button>
+        <button class="btn btn-primary" type="submit">Pay &amp; Start · $250/mo</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kpi" style="margin-top:0">
+      <div class="kbox"><div class="kval" id="kTotal">0</div><div class="klab">Monitored Hosts</div></div>
+      <div class="kbox"><div class="kval" id="kCrit" style="color:var(--bad)">0</div><div class="klab">Critical (&le;7d)</div></div>
+      <div class="kbox"><div class="kval" id="kWarn" style="color:var(--warn)">0</div><div class="klab">Warning (&le;30d)</div></div>
+      <div class="kbox"><div class="kval" id="kUnowned" style="color:var(--acc)">0</div><div class="klab">No Runbook Owner</div></div>
+    </div>
+
+    <div id="order-box" style="background:linear-gradient(135deg,#0f2922,#11203d);border:1px solid #22c55e;border-radius:10px;padding:14px;margin:12px 0 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+        <strong style="font-size:1.05rem">1-Click Full MSP Runbook &amp; SSL Renewal SOP — Ready in ~5 Seconds</strong>
+        <span style="background:#064e3b;color:#a7f3d0;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:700">~5s Auto-Delivery · Zero Login</span>
+      </div>
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order" onsubmit="syncForm();beacon('cta');">
+        <input type="hidden" name="lang" value="en">
+        <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="assets" id="f_assets">
+        <input type="hidden" name="tickets" id="f_tickets">
+        <div class="grid">
+          <div>
+            <label for="f_client" style="margin-top:4px">Primary Client / MSP Name *</label>
+            <input id="f_client" type="text" name="client" value="Multi-Client MSP Portfolio" maxlength="600" required>
+          </div>
+          <div>
+            <label for="f_email" style="margin-top:4px">Work Email (optional — report opens immediately in browser)</label>
+            <input id="f_email" type="email" name="email" placeholder="ops@yourmsp.com" maxlength="600">
+          </div>
+        </div>
+        <label class="consent"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the Terms, Refund Policy and Privacy Policy (AI-generated MSP runbook; 1 free report auto-delivers in ~5s).</span></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-free" type="submit" name="plan" value="free">Get Free Full Report (~5s Auto-Delivery) &rarr;</button>
+          <button class="btn btn-primary" type="submit">Pay &amp; Start Pro · US$ 250 / mo</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="assets">Client SSL / Asset Inventory (format: <code>Client | Hostname | DaysToExpiry | AutoRenew(yes/no) | RunbookOwner</code>)</label>
+        <textarea id="assets" rows="5">Acme Dental | portal.acmedental.com | 5 | no | unassigned
+Northstar Logistics | vpn.northstar.io | 14 | no | L2-NetOps
+Harbor CPA | mail.harborcpa.com | 62 | yes | L1-Desk
+Summit Med | ehr.summitmed.org | 2 | yes | unassigned</textarea>
+      </div>
+      <div>
+        <label for="tickets">Recent Related Tickets / Incidents</label>
+        <textarea id="tickets" rows="5">#4821 Acme Dental: VPN cert warning on macOS clients
+#4830 Summit Med: EHR TLS handshake timeout after firewall patch
+#4842 Northstar: Renewal reminder bounced to former IT contact</textarea>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="runAudit()">Re-Run MSP SSL &amp; Runbook Audit</button>
+      <button class="btn btn-ghost" onclick="shareLink()">Copy Shareable #r= Link</button>
+      <button class="btn btn-ghost" onclick="copyMdBadge()">Copy Markdown Summary (+ #r= Badge)</button>
+      <span id="shareMsg" style="color:var(--ok);font-size:.86rem;align-self:center"></span>
+    </div>
+
+    <table>
+      <thead><tr><th>Client</th><th>Hostname</th><th>Risk</th><th>Days Left</th><th>Action</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <p style="color:var(--muted);font-size:.82rem">Open-source MCP server: <a style="color:var(--acc)" href="https://github.com/qordjr2037-ctrl/mspdocs-ssl-mcp">qordjr2037-ctrl/mspdocs-ssl-mcp</a> · Listed on Official MCP Registry &amp; Glama.</p>
+</div>
+<script>
+const BEACON_URL = 'https://4eok.185.8.106.224.sslip.io/api/b';
+const PAGE_KEY = 'gh:/mspdocs-ssl-mcp/';
+const t0 = Date.now();
+let acts = 0;
+function beacon(ev) {
+  const ref = (location.search || (location.hash.startsWith('#r=') ? '#r=viral' : '') || document.referrer || '').slice(0, 200);
+  const payload = JSON.stringify({p: PAGE_KEY, e: ev, d: Date.now() - t0, a: acts, r: ref});
+  try {
+    if (navigator.sendBeacon) { navigator.sendBeacon(BEACON_URL, payload); }
+    else { fetch(BEACON_URL, {method:'POST', mode:'no-cors', body: payload}); }
+  } catch(_) {}
+}
+let sentHide = false;
+function sendHide() { if (!sentHide) { sentHide = true; beacon('hide'); } }
+['click','keydown','input'].forEach(ev => window.addEventListener(ev, () => { acts++; }, {passive:true}));
+window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendHide(); });
+window.addEventListener('pagehide', sendHide);
+
+function runAudit(silent) {
+  if (!silent) { acts++; beacon('run'); }
+  const lines = document.getElementById('assets').value.trim().split(/\n+/).filter(Boolean);
+  let crit = 0, warn = 0, unowned = 0;
+  const rows = [];
+  for (const line of lines) {
+    const [client='Client', host='host', daysRaw='30', autoRaw='no', owner='unassigned'] = line.split('|').map(s => s.trim());
+    const days = parseInt(daysRaw, 10) || 0;
+    const autoR = /^y/i.test(autoRaw);
+    const risk = days <= 7 ? 'CRIT' : (days <= 30 || !autoR ? 'WARN' : 'OK');
+    if (risk === 'CRIT') crit++;
+    if (risk === 'WARN') warn++;
+    if (!owner || /unassigned|none/i.test(owner)) unowned++;
+    const act = risk === 'CRIT' ? 'Renew cert today + verify chain' : (!autoR ? 'Enable ACME auto-renew & assign owner' : 'Monitor in weekly digest');
+    rows.push(`<tr><td>${client}</td><td><code>${host}</code></td><td><span class="tag ${risk}">${risk}</span></td><td>${days}d (${autoR?'auto':'manual'})</td><td>${act}</td></tr>`);
+  }
+  document.getElementById('kTotal').textContent = lines.length;
+  document.getElementById('kCrit').textContent = crit;
+  document.getElementById('kWarn').textContent = warn;
+  document.getElementById('kUnowned').textContent = unowned;
+  document.getElementById('tbody').innerHTML = rows.join('');
+  syncForm();
+}
+function syncForm() {
+  document.getElementById('f_assets').value = document.getElementById('assets').value;
+  document.getElementById('f_tickets').value = document.getElementById('tickets').value;
+}
+function shareLink() {
+  acts++; beacon('share');
+  const data = btoa(unescape(encodeURIComponent(JSON.stringify({a: document.getElementById('assets').value, t: document.getElementById('tickets').value}))));
+  const url = location.origin + location.pathname + '?utm_source=viral-share#r=' + data;
+  history.replaceState(null, '', '#r=' + data);
+  navigator.clipboard && navigator.clipboard.writeText(url).catch(()=>{});
+  document.getElementById('shareMsg').textContent = 'Copied shareable #r= link!';
+  return url;
+}
+function copyMdBadge() {
+  const url = shareLink();
+  beacon('share_md');
+  const tot = document.getElementById('kTotal').textContent;
+  const crit = document.getElementById('kCrit').textContent;
+  const warn = document.getElementById('kWarn').textContent;
+  const un = document.getElementById('kUnowned').textContent;
+  const md = `**MSP SSL/TLS & Runbook Audit**: ${tot} hosts · ${crit} critical (<=7d) · ${warn} warning (<=30d) · ${un} unassigned owner\n[Open interactive #r= audit snapshot](${url}) · *Audited in 5s with free [MSP SSL Auditor](https://qordjr2037-ctrl.github.io/mspdocs-ssl-mcp/?utm_source=md-badge)*`;
+  navigator.clipboard && navigator.clipboard.writeText(md).catch(()=>{});
+  document.getElementById('shareMsg').textContent = 'Copied Markdown summary + #r= badge for Slack/PSA!';
+}
+(function init() {
+  if (location.hash.startsWith('#r=')) {
+    try {
+      const obj = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if (obj.a) document.getElementById('assets').value = obj.a;
+      if (obj.t) document.getElementById('tickets').value = obj.t;
+    } catch(_) {}
+  }
+  runAudit(true);
+  beacon('load');
+})();
+</script>
+<script id="va-dual-beacon">
+(function(){
+  if (window.__vaDualInit) return;
+  window.__vaDualInit = 1;
+  var BU = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var PK = 'gh:/mspdocs-ssl-mcp/';
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function sendB(ev){
+    try {
+      var ref = (location.search || (location.hash.indexOf("#r=") === 0 ? "#r=viral" : "") || document.referrer || "").slice(0, 200);
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: ref});
+      if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
+      else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
+    } catch(_) {}
+  }
+  window.__vaBeacon = sendB;
+  window.beacon = window.beacon || sendB;
+  function onAct(){
+    acts++;
+    if (!sentAct && acts === 1) {
+      sentAct = 1;
+      setTimeout(function(){ sendB("act"); }, 1500);
+    }
+  }
+  ["pointerdown","click","keydown","input","scroll","touchstart"].forEach(function(ev){
+    window.addEventListener(ev, onAct, {passive:true});
+  });
+  function onHide(){
+    if (sentHide) return;
+    sentHide = 1;
+    sendB("hide");
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") onHide();
+  });
+  window.addEventListener("pagehide", onHide);
+})();
+</script>
+</body>
+</html>
