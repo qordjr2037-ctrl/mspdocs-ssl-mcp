@@ -120,7 +120,12 @@ Summit Med | ehr.summitmed.org | 2 | yes | unassigned</textarea>
       </form>
     </div>
 
-    <table>
+    <!-- VA-RES-TOP-CTA -->
+<div class="va-res-top-cta" id="res-top-cta" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#064e3b,#0f2922);border:1px solid #16a34a;border-radius:10px;padding:12px 14px;margin:12px 0">
+  <div style="font-size:.9rem;color:#ecfdf5"><strong>&#9889; Instant 5s MSP SSL & Domain Expiry Report</strong> <span style="color:#a7f3d0;font-size:.82rem">· No Email · No Login · 1 Free</span></div>
+  <button type="button" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}" style="background:#16a34a;color:#ffffff;border:0;border-radius:8px;padding:9px 14px;font-weight:800;font-size:.88rem;cursor:pointer">&#9889; Get Free 5s Report (No Email) &rarr;</button>
+</div>
+<table>
       <thead><tr><th>Client</th><th>Hostname</th><th>Risk</th><th>Days Left</th><th>Action</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
@@ -289,7 +294,7 @@ function copyMdBadge() {
 </style>
 <div class="va-mbar" role="region" aria-label="1-Tap Mobile Actions">
   <button type="button" class="va-m-run" onclick="try{runAudit();}catch(_){}window.__vaBeacon&&window.__vaBeacon('act');var el=document.querySelector('#out,#results,.results,table,pre');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});">&#9889; 1-Tap Audit</button>
-  <button type="button" class="va-m-free" onclick="var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
+  <button type="button" class="va-m-free" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
   <button type="button" class="va-m-shr" onclick="try{shareLink();}catch(_){}window.__vaBeacon&&window.__vaBeacon('share_link');">&#128279; #r=</button>
 </div>
 <script data-va-oneclick="v1">
