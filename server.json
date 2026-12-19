@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qordjr2037-ctrl/mspdocs-ssl-mcp",
   "title": "MSPDocs SSL Expiry & IT Documentation",
-  "description": "Check live SSL/TLS certificate expiry, CAA/DNS records, and generate MSP IT documentation renewal runbooks.",
+  "description": "Check live SSL/TLS expiry, DNS CAA records, and generate MSP IT documentation runbooks.",
   "repository": {
     "url": "https://github.com/qordjr2037-ctrl/mspdocs-ssl-mcp",
     "source": "github"
