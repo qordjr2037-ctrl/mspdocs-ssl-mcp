@@ -107,6 +107,19 @@ Summit Med | ehr.summitmed.org | 2 | yes | unassigned</textarea>
       <span id="shareMsg" style="color:var(--ok);font-size:.86rem;align-self:center"></span>
     </div>
 
+    <div class="va-res-top-cta" style="margin:14px 0 8px;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,#064e3b,#0f2922);border:1px solid #16a34a;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <div style="flex:1;min-width:220px"><strong style="color:#ecfdf5;font-size:.96rem">Instant Full MSP SSL &amp; Runbook HTML Report — No Email Required</strong><div style="color:#a7f3d0;font-size:.82rem">1-Tap free delivery in &lt;60s using your audit table below.</div></div>
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source=gh-mspdocs-ssl-mcp&amp;utm_medium=result_top_1tap" onsubmit="var a=document.getElementById('assets'),t=document.getElementById('tickets');if(a)this.assets.value=a.value;if(t)this.tickets.value=t.value;try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source='+encodeURIComponent(us)+'&utm_medium=result_top_1tap';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="margin:0">
+        <input type="hidden" name="lang" value="en">
+        <input type="hidden" name="consent" value="on">
+        <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="client" value="Multi-Client MSP Portfolio">
+        <input type="hidden" name="assets" value="">
+        <input type="hidden" name="tickets" value="">
+        <button class="btn" type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;min-height:44px">&#9889; 1-Tap Free 60s Report (No Email) &rarr;</button>
+      </form>
+    </div>
+
     <table>
       <thead><tr><th>Client</th><th>Hostname</th><th>Risk</th><th>Days Left</th><th>Action</th></tr></thead>
       <tbody id="tbody"></tbody>
@@ -122,16 +135,19 @@ Summit Med | ehr.summitmed.org | 2 | yes | unassigned</textarea>
         <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
         <input type="hidden" name="assets" id="f_assets">
         <input type="hidden" name="tickets" id="f_tickets">
-        <div class="grid">
-          <div>
-            <label for="f_client" style="margin-top:4px">Primary Client / MSP Name *</label>
-            <input id="f_client" type="text" name="client" value="Multi-Client MSP Portfolio" maxlength="600">
+        <details style="margin:6px 0 8px">
+          <summary style="cursor:pointer;color:var(--muted);font-size:.82rem">Optional: customize MSP name or email (not required — opens instantly in browser)</summary>
+          <div class="grid" style="margin-top:6px">
+            <div>
+              <label for="f_client" style="margin-top:4px">Primary Client / MSP Name</label>
+              <input id="f_client" type="text" name="client" value="Multi-Client MSP Portfolio" maxlength="600">
+            </div>
+            <div>
+              <label for="f_email" style="margin-top:4px">Work Email (optional)</label>
+              <input id="f_email" type="email" name="email" placeholder="ops@yourmsp.com" maxlength="600">
+            </div>
           </div>
-          <div>
-            <label for="f_email" style="margin-top:4px">Work Email (optional — report opens immediately in browser)</label>
-            <input id="f_email" type="email" name="email" placeholder="ops@yourmsp.com" maxlength="600">
-          </div>
-        </div>
+        </details>
         <label class="consent"><input type="checkbox" name="consent" value="on" checked><span>I agree to the Terms, Refund Policy and Privacy Policy (AI-generated MSP runbook; 1 free report auto-delivers in ~5s).</span></label>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button style="background:#16a34a;color:#ffffff;font-weight:800;border:0" class="btn btn-free" type="submit" name="plan" value="free">&#9889; Get Free Full Report (~5s Auto-Delivery) &rarr;</button>
@@ -382,7 +398,7 @@ function copyMdBadge() {
 
   function guardSubmit(e) {
     var ua = navigator.userAgent || '';
-    if (BOT_RE.test(ua)) {
+    if (BOT_RE.test(ua) || navigator.webdriver) {
       e.preventDefault();
       e.stopImmediatePropagation();
       return false;
