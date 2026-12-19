@@ -118,24 +118,20 @@ Summit Med | ehr.summitmed.org | 2 | yes | unassigned</textarea>
       <span id="shareMsg" style="color:var(--ok);font-size:.86rem;align-self:center"></span>
     </div>
 
-    <div class="va-res-top-cta" style="margin:14px 0 8px;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,#064e3b,#0f2922);border:1px solid #16a34a;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
-      <div style="flex:1;min-width:220px"><strong style="color:#ecfdf5;font-size:.96rem">Instant Full MSP SSL &amp; Runbook HTML Report — No Email Required</strong><div style="color:#a7f3d0;font-size:.82rem">1-Tap free delivery in &lt;60s using your audit table below.</div></div>
-      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source=gh-mspdocs-ssl-mcp&amp;utm_medium=result_top_1tap" onsubmit="var a=document.getElementById('assets'),t=document.getElementById('tickets');if(a)this.assets.value=a.value;if(t)this.tickets.value=t.value;try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source='+encodeURIComponent(us)+'&utm_medium=result_top_1tap';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="margin:0">
+    <div class="va-res-top-cta" id="res-top-cta" style="margin:14px 0 8px;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,#064e3b,#0f2922);border:1px solid #16a34a;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <div style="flex:1;min-width:220px"><strong style="color:#ecfdf5;font-size:.96rem">Instant Full MSP SSL &amp; Runbook HTML Report — No Email Required</strong><div style="color:#a7f3d0;font-size:.82rem">1-Tap free delivery in &lt;60s using your audit table below, or unlock Pro ($250/mo).</div></div>
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source=gh-mspdocs-ssl-mcp&amp;utm_medium=result_top_1tap" onsubmit="var a=document.getElementById('assets'),t=document.getElementById('tickets');if(a)this.assets.value=a.value;if(t)this.tickets.value=t.value;try{var sp=new URLSearchParams(location.search);var us=sp.get('utm_source');if(us)this.action='https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source='+encodeURIComponent(us)+'&utm_medium=result_top_1tap';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <input type="hidden" name="lang" value="en">
         <input type="hidden" name="consent" value="on">
         <div class="hp"><input type="hidden" name="website" value=""></div>
         <input type="hidden" name="client" value="Multi-Client MSP Portfolio">
         <input type="hidden" name="assets" value="">
         <input type="hidden" name="tickets" value="">
-        <button class="btn" type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;min-height:44px">&#9889; 1-Tap Free 60s Report (No Email) &rarr;</button>
+        <button class="btn" type="submit" name="plan" value="free" style="background:#16a34a;color:#ffffff;font-weight:800;min-height:44px">&#9889; 1-Tap Free 60s Report &rarr;</button>
+        <button class="btn btn-primary" type="submit" style="min-height:44px">Pay &amp; Start Pro &middot; $250/mo</button>
       </form> <button type="button" onclick="vaCopyResQuick(this)" style="background:#1e293b;color:#e2e8f0;border:1px solid #475569;font-weight:700;min-height:44px;padding:10px 14px;border-radius:8px;cursor:pointer">&#128203; Copy Result</button>
     </div>
 
-    <!-- VA-RES-TOP-CTA -->
-<div class="va-res-top-cta" id="res-top-cta" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#064e3b,#0f2922);border:1px solid #16a34a;border-radius:10px;padding:12px 14px;margin:12px 0">
-  <div style="font-size:.9rem;color:#ecfdf5"><strong>&#9889; Instant 5s MSP SSL & Domain Expiry Report</strong> <span style="color:#a7f3d0;font-size:.82rem">· No Email · No Login · 1 Free</span></div>
-  <button type="button" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}" style="background:#16a34a;color:#ffffff;border:0;border-radius:8px;padding:9px 14px;font-weight:800;font-size:.88rem;cursor:pointer">&#9889; Get Free 5s Report (No Email) &rarr;</button>
-</div>
 <table>
       <thead><tr><th>Client</th><th>Hostname</th><th>Risk</th><th>Days Left</th><th>Action</th></tr></thead>
       <tbody id="tbody"></tbody>
