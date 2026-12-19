@@ -32,6 +32,7 @@
   .cta-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#132347,#183158);border:1px solid #2b4d85}
   .btn{display:inline-block;padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
   .btn-primary{background:var(--acc);color:#061322}
+  .btn-free{background:#22c55e;color:#052e16}
   .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--bd)}
   textarea,input[type=text],input[type=email]{width:100%;background:#0a1124;color:var(--ink);border:1px solid var(--bd);border-radius:8px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
   label{display:block;font-size:.86rem;color:var(--muted);margin:10px 0 4px}
@@ -56,75 +57,87 @@
   <h1>MSP SSL/TLS Expiry &amp; Client Runbook Risk Auditor</h1>
   <p class="sub">Instant client-side audit for MSP multi-tenant SSL/TLS renewals, expiring domains, and undocumented assets. Zero login, shareable <code>#r=</code> client report.</p>
 
-  <div class="card cta-bar">
-    <div>
-      <strong>Automate MSP client documentation, SSL alerts &amp; ticket runbooks</strong><br>
-      <span style="color:var(--muted);font-size:.88rem">Turn raw tickets &amp; asset lists into live MSP runbooks + renewal alerts (US$ 250/mo or 1 free audit).</span>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="btn btn-primary" href="#order-box" onclick="beacon('cta')">1-Click Start / Free Audit</a>
-      <a class="btn btn-ghost" href="https://4eok.185.8.106.224.sslip.io/h/N118?lang=en&utm_source=gh-mspdocs-ssl-mcp&utm_medium=webtool&utm_campaign=top_cta" target="_blank" rel="noopener" onclick="beacon('cta')">Full Service Details</a>
+  <div class="card cta-bar" id="top-express-n118" style="display:block">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div style="flex:1;min-width:260px">
+        <span class="tag OK" style="margin-bottom:4px;display:inline-block">5-SECOND AUTO-DELIVERY · NO CARD REQUIRED</span><br>
+        <strong style="font-size:1.05rem">Get 1 Free Full MSP SSL &amp; Client Runbook Report Instantly</strong><br>
+        <span style="color:var(--muted);font-size:.86rem">Uses your inventory &amp; tickets below (or sample data) to auto-generate an executive MSP runbook HTML report in ~5s, or unlock unlimited monitoring ($250/mo).</span>
+      </div>
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order?utm_source=gh-mspdocs-ssl-mcp&amp;utm_medium=top_express" onsubmit="var a=document.getElementById('assets'),t=document.getElementById('tickets');if(a)this.assets.value=a.value;if(t)this.tickets.value=t.value;window.__vaBeacon&&window.__vaBeacon('cta');" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <input type="hidden" name="lang" value="en">
+        <input type="hidden" name="consent" value="on">
+        <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="client" value="Multi-Client MSP Portfolio">
+        <input type="hidden" name="assets" value="Acme Dental | portal.acmedental.com | 5 | no | unassigned&#10;Summit Med | ehr.summitmed.org | 2 | yes | unassigned">
+        <input type="hidden" name="tickets" value="#4821 Acme Dental: VPN cert warning on macOS clients&#10;#4830 Summit Med: EHR TLS handshake timeout after firewall patch">
+        <button class="btn" type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16">&#9889; Get 1 Free Report (5s)</button>
+        <button class="btn btn-primary" type="submit">Pay &amp; Start · $250/mo</button>
+      </form>
     </div>
   </div>
 
   <div class="card">
+    <div class="kpi" style="margin-top:0">
+      <div class="kbox"><div class="kval" id="kTotal">0</div><div class="klab">Monitored Hosts</div></div>
+      <div class="kbox"><div class="kval" id="kCrit" style="color:var(--bad)">0</div><div class="klab">Critical (&le;7d)</div></div>
+      <div class="kbox"><div class="kval" id="kWarn" style="color:var(--warn)">0</div><div class="klab">Warning (&le;30d)</div></div>
+      <div class="kbox"><div class="kval" id="kUnowned" style="color:var(--acc)">0</div><div class="klab">No Runbook Owner</div></div>
+    </div>
+
+    <div id="order-box" style="background:linear-gradient(135deg,#0f2922,#11203d);border:1px solid #22c55e;border-radius:10px;padding:14px;margin:12px 0 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+        <strong style="font-size:1.05rem">1-Click Full MSP Runbook &amp; SSL Renewal SOP — Ready in ~5 Seconds</strong>
+        <span style="background:#064e3b;color:#a7f3d0;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:700">~5s Auto-Delivery · Zero Login</span>
+      </div>
+      <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order" onsubmit="syncForm();beacon('cta');">
+        <input type="hidden" name="lang" value="en">
+        <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="assets" id="f_assets">
+        <input type="hidden" name="tickets" id="f_tickets">
+        <div class="grid">
+          <div>
+            <label for="f_client" style="margin-top:4px">Primary Client / MSP Name *</label>
+            <input id="f_client" type="text" name="client" value="Multi-Client MSP Portfolio" maxlength="600" required>
+          </div>
+          <div>
+            <label for="f_email" style="margin-top:4px">Work Email (optional — report opens immediately in browser)</label>
+            <input id="f_email" type="email" name="email" placeholder="ops@yourmsp.com" maxlength="600">
+          </div>
+        </div>
+        <label class="consent"><input type="checkbox" name="consent" value="on" checked required><span>I agree to the Terms, Refund Policy and Privacy Policy (AI-generated MSP runbook; 1 free report auto-delivers in ~5s).</span></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-free" type="submit" name="plan" value="free">Get Free Full Report (~5s Auto-Delivery) &rarr;</button>
+          <button class="btn btn-primary" type="submit">Pay &amp; Start Pro · US$ 250 / mo</button>
+        </div>
+      </form>
+    </div>
+
     <div class="grid">
       <div>
         <label for="assets">Client SSL / Asset Inventory (format: <code>Client | Hostname | DaysToExpiry | AutoRenew(yes/no) | RunbookOwner</code>)</label>
-        <textarea id="assets" rows="6">Acme Dental | portal.acmedental.com | 5 | no | unassigned
+        <textarea id="assets" rows="5">Acme Dental | portal.acmedental.com | 5 | no | unassigned
 Northstar Logistics | vpn.northstar.io | 14 | no | L2-NetOps
 Harbor CPA | mail.harborcpa.com | 62 | yes | L1-Desk
 Summit Med | ehr.summitmed.org | 2 | yes | unassigned</textarea>
       </div>
       <div>
         <label for="tickets">Recent Related Tickets / Incidents</label>
-        <textarea id="tickets" rows="6">#4821 Acme Dental: VPN cert warning on macOS clients
+        <textarea id="tickets" rows="5">#4821 Acme Dental: VPN cert warning on macOS clients
 #4830 Summit Med: EHR TLS handshake timeout after firewall patch
 #4842 Northstar: Renewal reminder bounced to former IT contact</textarea>
       </div>
     </div>
     <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn btn-primary" onclick="runAudit()">Run MSP SSL &amp; Runbook Audit</button>
+      <button class="btn btn-primary" onclick="runAudit()">Re-Run MSP SSL &amp; Runbook Audit</button>
       <button class="btn btn-ghost" onclick="shareLink()">Copy Shareable #r= Link</button>
       <span id="shareMsg" style="color:var(--ok);font-size:.86rem;align-self:center"></span>
     </div>
 
-    <div class="kpi">
-      <div class="kbox"><div class="kval" id="kTotal">0</div><div class="klab">Monitored Hosts</div></div>
-      <div class="kbox"><div class="kval" id="kCrit" style="color:var(--bad)">0</div><div class="klab">Critical (&le;7d)</div></div>
-      <div class="kbox"><div class="kval" id="kWarn" style="color:var(--warn)">0</div><div class="klab">Warning (&le;30d)</div></div>
-      <div class="kbox"><div class="kval" id="kUnowned" style="color:var(--acc)">0</div><div class="klab">No Runbook Owner</div></div>
-    </div>
     <table>
       <thead><tr><th>Client</th><th>Hostname</th><th>Risk</th><th>Days Left</th><th>Action</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
-  </div>
-
-  <div class="card" id="order-box">
-    <h2 style="margin:0 0 6px;font-size:1.2rem">1-Click Automated MSP Runbook &amp; SSL Documentation (Direct Checkout or 1 Free Run)</h2>
-    <p style="margin:0 0 10px;color:var(--muted);font-size:.88rem">Generate standardized client runbooks &amp; SSL renewal SOPs directly from your inventory and tickets above.</p>
-    <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/N118/order" onsubmit="syncForm();beacon('cta');">
-      <input type="hidden" name="lang" value="en">
-      <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-      <input type="hidden" name="assets" id="f_assets">
-      <input type="hidden" name="tickets" id="f_tickets">
-      <div class="grid">
-        <div>
-          <label for="f_client">Primary Client / MSP Name *</label>
-          <input id="f_client" type="text" name="client" value="Multi-Client MSP Portfolio" maxlength="600" required>
-        </div>
-        <div>
-          <label for="f_email">Work Email for Delivery (optional)</label>
-          <input id="f_email" type="email" name="email" placeholder="ops@yourmsp.com" maxlength="600">
-        </div>
-      </div>
-      <label class="consent"><input type="checkbox" name="consent" value="on" required><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional advice.</span></label>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn btn-primary" type="submit">Pay &amp; start · US$ 250 / month</button>
-        <button class="btn btn-ghost" type="submit" name="plan" value="free">Try 1 free first</button>
-      </div>
-    </form>
   </div>
 
   <p style="color:var(--muted);font-size:.82rem">Open-source MCP server: <a style="color:var(--acc)" href="https://github.com/qordjr2037-ctrl/mspdocs-ssl-mcp">qordjr2037-ctrl/mspdocs-ssl-mcp</a> · Listed on Official MCP Registry &amp; Glama.</p>
@@ -141,8 +154,11 @@ function beacon(ev) {
     else { fetch(BEACON_URL, {method:'POST', mode:'no-cors', body: payload}); }
   } catch(_) {}
 }
+let sentHide = false;
+function sendHide() { if (!sentHide) { sentHide = true; beacon('hide'); } }
 ['click','keydown','input'].forEach(ev => window.addEventListener(ev, () => { acts++; }, {passive:true}));
-window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') beacon('hide'); });
+window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendHide(); });
+window.addEventListener('pagehide', sendHide);
 
 function runAudit(silent) {
   if (!silent) { acts++; beacon('run'); }
@@ -189,6 +205,43 @@ function shareLink() {
   }
   runAudit(true);
   beacon('load');
+})();
+</script>
+<script id="va-dual-beacon">
+(function(){
+  if (window.__vaDualInit) return;
+  window.__vaDualInit = 1;
+  var BU = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var PK = 'gh:/mspdocs-ssl-mcp/';
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function sendB(ev){
+    try {
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: (document.referrer || "").slice(0, 200)});
+      if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
+      else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
+    } catch(_) {}
+  }
+  window.__vaBeacon = sendB;
+  window.beacon = window.beacon || sendB;
+  function onAct(){
+    acts++;
+    if (!sentAct && acts === 1) {
+      sentAct = 1;
+      setTimeout(function(){ sendB("act"); }, 1500);
+    }
+  }
+  ["pointerdown","click","keydown","input","scroll","touchstart"].forEach(function(ev){
+    window.addEventListener(ev, onAct, {passive:true});
+  });
+  function onHide(){
+    if (sentHide) return;
+    sentHide = 1;
+    sendB("hide");
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") onHide();
+  });
+  window.addEventListener("pagehide", onHide);
 })();
 </script>
 </body>
